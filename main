@@ -1,0 +1,83 @@
+import math
+
+def prime_generator(n):
+    """Генератор простих чисел до межі n."""
+    for num in range(2, n + 1):
+        for i in range(2, int(num**0.5) + 1):
+            if num % i == 0:
+                break
+        else:
+            yield num
+
+class FibonacciIterator:
+    """Ітератор для отримання послідовності Фібоначчі."""
+    def __init__(self, limit):
+        self.limit = limit
+        self.count = 0
+        self.a, self.b = 0, 1
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.count >= self.limit:
+            raise StopIteration
+        result = self.a
+        self.a, self.b = self.b, self.a + self.b
+        self.count += 1
+        return result
+
+def main():
+    print("=== Система аналізу чисел (СР №1) ===")
+    
+    # Робота з базовими типами та структурами (Dictionary, List, Tuple)
+    shapes = {
+        "square": lambda a: a**2,
+        "circle": lambda r: math.pi * r**2,
+        "triangle": lambda a, h: 0.5 * a * h
+    }
+
+    while True:
+        print("\nОберіть дію:")
+        print("1. Обчислити факторіал та площу (Умовні конструкції)")
+        print("2. Згенерувати прості числа (Генератори)")
+        print("3. Послідовність Фібоначчі (Ітератори)")
+        print("0. Вихід")
+        
+        choice = input("Ваш вибір: ")
+
+        if choice == "1":
+            try:
+                num = int(input("Введіть ціле число: "))
+                # Умовна конструкція та цикл
+                if num < 0:
+                    print("Факторіал від'ємного числа не існує.")
+                else:
+                    fact = 1
+                    for i in range(1, num + 1):
+                        fact *= i
+                    print(f"Факторіал {num} = {fact}")
+                
+                side = float(input("Введіть сторону квадрата для розрахунку площі: "))
+                print(f"Площа квадрата: {shapes['square'](side):.2f}")
+            except ValueError:
+                print("Помилка: введіть коректне число.")
+
+        elif choice == "2":
+            limit = int(input("До якого числа шукати прості числа? "))
+            primes = list(prime_generator(limit))
+            print(f"Знайдені прості числа (list): {primes}")
+
+        elif choice == "3":
+            count = int(input("Скільки чисел Фібоначчі вивести? "))
+            fib = FibonacciIterator(count)
+            print("Послідовність:", [n for n in fib])
+
+        elif choice == "0":
+            print("Завершення роботи.")
+            break
+        else:
+            print("Невірний вибір.")
+
+if __name__ == "__main__":
+    main()
